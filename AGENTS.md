@@ -18,8 +18,7 @@ review round when they were missed.
 
 - CI (`.github/workflows/ci.yml`) runs on pull requests only: the Actions run-minute budget is
   limited. Keep it one job, and never add a `push` trigger.
-- CI does not run lint. `release.yml` does, through `npm run verify`. Lint must stay at 0 errors:
-  run it locally and add none.
+- CI runs lint and fails on any error (DEC-27). Run `npm run lint` before you push.
 - Never quote a lint, test or gate count from a note or a brief. Measure the base commit:
   `git archive <ref> | tar -x -C <dir>`, symlink `node_modules` into it, run the check there.
   Compare rule categories, not totals; a new category is a must-fix.

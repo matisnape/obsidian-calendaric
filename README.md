@@ -58,7 +58,7 @@ To try a change, copy the fresh `main.js` into the vault's plugin folder and rel
 ### Linting
 
 - `npm run lint` runs eslint with the Obsidian plugin rules.
-- The pull-request workflow (`.github/workflows/ci.yml`) runs install, test, build and `npm run check:ac` on every pull request, whatever its base branch. It does **not** run lint yet. The workflow was written while `master` still had lint errors, and its closing comment records that reason (decision DEC-26).
+- The pull-request workflow (`.github/workflows/ci.yml`) runs install, test, build, `npm run check:ac` and lint on every pull request, whatever its base branch. Lint fails on errors only (decision DEC-27).
 - `master` now lints with 0 errors. Warnings remain, and they do not fail `npm run lint`. Run it yourself before you open a pull request, and check that your change adds no error.
 - The **release** workflow does run lint, through `npm run verify`. A lint error fails the release.
 

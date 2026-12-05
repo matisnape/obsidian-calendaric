@@ -138,12 +138,10 @@ describe("AC-ARCH-09.1: the pull request gets one job and one status check", () 
 		expect(workflow).not.toMatch(/^ {2}push:/m);
 	});
 
-	// AC-ARCH-09.5: DEC-26 keeps lint out of the merge gate. Master carries a
-	// standing lint baseline, so a lint step here would block every pull
-	// request on debt that pull request did not create.
-	it("AC-ARCH-09.5: runs no lint step, per DEC-26", () => {
-		expect(workflow).not.toMatch(/run:.*\bnpm run lint\b/);
-		expect(workflow).not.toMatch(/run:.*\beslint\b/);
+	// AC-ARCH-09.5: DEC-27 puts lint in the merge gate. Master lints with 0
+	// errors, so an error the gate reports is the pull request's own.
+	it("AC-ARCH-09.5: runs the lint step, per DEC-27", () => {
+		expect(workflow).toMatch(/run: npm run lint\b/);
 	});
 });
 
@@ -219,10 +217,9 @@ describe("AC-ARCH-07.4: one module reads Obsidian's internal plugin registry", (
 //
 // Why a test and not an eslint rule. `@typescript-eslint/no-restricted-imports`
 // can express these zones and can honour `allowTypeImports`, so the rule is
-// expressible there. It would not be ENFORCED there: DEC-26 keeps lint out of
-// the merge gate (AC-ARCH-09.5 above asserts that), and master carries a
-// standing lint baseline, so a boundary break would land in a report no pull
-// request blocks on. `npm test` is the gate, so the boundary lives in a test.
+// expressible there. It was not ENFORCED there when this was written: DEC-26
+// kept lint out of the merge gate until DEC-27, so the boundary went into a
+// test, and `npm test` gates every pull request.
 // ---------------------------------------------------------------------------
 
 /**

@@ -536,7 +536,7 @@
           "verifies": "architecture",
           "testable_by": "integration",
           "status": "pass",
-          "evidence": "measured by the orchestrator: ran npm run verify and watched it report each gate individually -- gate typecheck: ok, gate lint: FAILED, gate test: ok -- and then exit 1 with \"verify FAILED — 1 of 3 gates did not pass\". No gate is skipped, disabled or allowed to fail while the run still reports success. The lint gate is red on a clean tree because of the pre-existing debt DEC-26 records, so a release stays blocked until that debt is paid; the failure output now says so explicitly, naming DEC-26 and telling the reader to compare counts on master before assuming they caused it. That blockage is the criterion working, not a defect -- whether lint should leave the release gate is a decision left to the repository owner.",
+          "evidence": "measured by the orchestrator: ran npm run verify and watched it report each gate individually -- gate typecheck: ok, gate lint: FAILED, gate test: ok -- and then exit 1 with \"verify FAILED — 1 of 3 gates did not pass\". No gate is skipped, disabled or allowed to fail while the run still reports success. The lint gate is red on a clean tree because of the pre-existing debt DEC-26 records, so a release stays blocked until that debt is paid; the failure output now says so explicitly, naming DEC-26 and telling the reader to compare counts on master before assuming they caused it. That blockage is the criterion working, not a defect -- whether lint should leave the release gate is a decision left to the repository owner. Since DEC-27 master lints clean, so the explanatory DEC-26 note in verify.mjs was removed.",
           "failure_path": true
         },
         {
@@ -816,16 +816,16 @@
         },
         {
           "id": "AC-ARCH-09.5",
-          "given": "eslint currently fails on the default branch itself, independent of any pull request's own changes (pre-existing debt, not introduced by this ticket)",
+          "given": "eslint passes on the default branch with 0 errors (warnings allowed), so the pre-existing debt DEC-26 named is paid down",
           "when": "the workflow is defined",
           "then": [
-            "it does not run lint as part of the pull-request gate",
-            "excluding lint is a deliberate, temporary choice, not a silent omission — DEC-26 states the reason and the exit condition"
+            "it runs lint as part of the pull-request gate",
+            "a pull request that adds a lint error fails that gate; DEC-27 records why lint joined, closing DEC-26"
           ],
           "verifies": "architecture",
           "testable_by": "manual",
           "status": "pass",
-          "evidence": "vitest: src/arch.test.ts > \"AC-ARCH-09.5: runs no lint step, per DEC-26\" — asserts no workflow step runs npm run lint or eslint. Mutation-checked: adding a lint step fails it. Previously code review only, and listed in NO_REGRESSION_IDS; it has a regression behind it now and has left that list."
+          "evidence": "vitest: src/arch.test.ts > \"AC-ARCH-09.5: runs the lint step, per DEC-27\" — asserts a workflow step runs npm run lint. Mutation-checked: removing the step fails it. Until DEC-27 this criterion asserted the opposite (no lint step, per DEC-26)."
         }
       ],
       "decisions": [
@@ -836,6 +836,14 @@
           "rationale": "eslint already fails on master with 52 pre-existing errors (mostly a no-restricted-imports rule against `import type { Moment } from \"moment\"`, tripped by code that predates this rewrite pass). Enabling lint in the CI gate today would make the very first pull request red regardless of its content. Anna's call: exclude it from CI for now (2026-09-11), because the debt is legacy, not because lint does not matter — hence the standing per-agent local-lint requirement.",
           "decided_on": "2026-09-11",
           "resolves": []
+        },
+        {
+          "id": "DEC-27",
+          "title": "Lint joins the pull-request CI gate; DEC-26's exit condition is met",
+          "decision": "ci.yml runs `npm run lint` after build. A pull request that adds a lint error fails. Warnings do not fail the gate. DEC-26's per-agent rule-category comparison is no longer needed: master is at 0 errors, so any error is the pull request's own.",
+          "rationale": "DEC-26 kept lint out of CI only while master carried pre-existing errors, and named the exit condition: lint joins once that debt is paid down. Master reached 0 errors (104 warnings) by 2026-12-05. The step adds a few seconds to a job that already installs dependencies, so the run-minute budget barely moves. Anna's call, 2026-12-05.",
+          "resolves": [],
+          "decided_on": "2026-12-05"
         }
       ]
     },

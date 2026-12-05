@@ -3,8 +3,8 @@ name: Release
 # A pushed tag is the only event that publishes, and tags are rare, so this costs
 # almost nothing against this account's limited Actions run-minutes. ci.yml is the
 # pull-request gate; this is the release gate, and the two are deliberately
-# different: a release additionally runs lint and the manifest checks, and it is
-# allowed to fail in ways a pull request is not. See US-ARCH-06 and DEC-26.
+# different: a release additionally runs the manifest checks, and it is allowed
+# to fail in ways a pull request is not. See US-ARCH-06.
 #
 # The pattern stays '*' rather than a semver glob on purpose. A tag named "v0.1.0"
 # must reach the tag check and be rejected by name (AC-ARCH-06.3), not be silently
