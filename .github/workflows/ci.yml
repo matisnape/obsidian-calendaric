@@ -81,8 +81,8 @@ jobs:
       - name: ac coverage
         run: npm run check:ac
 
-      # No lint step. eslint fails on master with pre-existing errors, so a lint
-      # gate would make every pull request red regardless of its content. DEC-26
-      # records the reason and the exit condition: lint joins this workflow once a
-      # separate cleanup story pays the debt down. Until then every agent runs
-      # lint locally and confirms its own diff adds no new errors.
+      # Lint fails on errors only; warnings pass. DEC-26 kept this step out while
+      # master carried pre-existing errors; master reached 0 errors and DEC-27
+      # added it, so any error here is the pull request's own.
+      - name: lint
+        run: npm run lint
